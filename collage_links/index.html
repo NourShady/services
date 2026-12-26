@@ -379,16 +379,16 @@ const subjectsData = [
         url: 'https://notebook.google.com/notebook/f117304f-e43d-47a5-8240-bec0e33f5d97',
       },
       {
-        label: 'هياكل البيانات والخوارزميات (1)',
+        label: 'MU | Data Structure',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=U28U5QXs4jk&list=PLd248ZKWd0Vg&pp=sAgC',
+        url: 'https://youtube.com/playlist?list=PLMTGDXVf7aBE&si=H_Ts3nRuHCPP5T6-',
       },
       {
-        label: 'هياكل البيانات والخوارزميات (2)',
+        label: 'MU | Data Structure Recap',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=gJv9lA2Nipo&list=PLW1-vEJMk3as&pp=sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLZPfOZ7tVTpI',
       },
     ],
   },
@@ -410,10 +410,16 @@ const subjectsData = [
         url: 'https://notebook.google.com/notebook/be04c245-73ad-46c1-b9ce-4f8ecfc4c362',
       },
       {
-        label: 'البرمجة المنطقية',
+        label: 'MU| Logic Programming',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=N0jgSDaHgnU&list=PLHvVvNmI-yeU&pp=sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLLP1_GFsmWx0',
+      },
+       {
+        label: 'MU | Logic Programming Recap',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/playlist?list=PLBpGp9z-nabc',
       },
     ],
   },
@@ -435,16 +441,16 @@ const subjectsData = [
         url: 'https://notebook.google.com/notebook/e7c4bb26-a4dc-4788-b0eb-470d851fb68c',
       },
       {
-        label: 'هندسة البرمجيات',
+        label: 'MU | Software Engineering',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=-xeNQ_aY2pk&list=PLJG_moibZRWQ&pp=sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLW1-vEJMk3as',
       },
       {
-        label: '(recap) هندسة البرمجيات',
+        label: 'MU | Software Engineering Recap',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=YxAd6-F9-Js&list=PLLP1_GFsmWx0&pp=sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLd248ZKWd0Vg',
       },
     ],
   },
@@ -466,16 +472,16 @@ const subjectsData = [
         url: 'https://notebook.google.com/notebook/eb7d6a78-da81-439b-9a80-9db63d851402',
       },
       {
-        label: 'شبكات الحاسب',
+        label: 'MU | Data Communication',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=YGmn2GZeR5Y&list=PLNpjqBgpEiO0&pp=sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLNpjqBgpEiO0',
       },
       {
-        label: '(recap) شبكات الحاسب',
+        label: 'MU | Data Communication Recap',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=qWBrcKoGryA&list=PLZPfOZ7tVTpI&pp=sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLJG_moibZRWQ',
       },
     ],
   },
@@ -497,43 +503,43 @@ const subjectsData = [
         url: 'https://notebook.google.com/notebook/f8ca476a-99f3-4111-8c6c-7d32f5f196e3',
       },
       {
-        label: 'مهارات التواصل',
+        label: 'MU | Communication Skills',
         badge: 'يوتيوب',
         type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=H-bJkwhOBDM&list=PLMTGDXVf7aBE&pp=sAgC',
-      },
-      {
-        label: '(recap) مهارات التواصل',
-        badge: 'يوتيوب',
-        type: 'youtube',
-        url: 'https://www.youtube.com/watch?v=ZSj_Y6O9m8w&list=PLBpGp9z-nabc&pp=0gcJCZEGa94AFGB0sAgC',
+        url: 'https://www.youtube.com/playlist?list=PLHvVvNmI-yeU',
       },
     ],
   },
 ];
     
     function getLinkStyle(type) {
-      if (type === 'notebook') {
-        return {
-          rowBg: 'bg-indigo-500/[0.08] hover:bg-indigo-500/[0.15] border-indigo-500/25',
-          badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-          iconColor: 'text-indigo-400',
-        };
-      }
-      if (type === 'practical') {
-        return {
-          rowBg: 'bg-cyan-500/[0.08] hover:bg-cyan-500/[0.15] border-cyan-500/25',
-          badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
-          iconColor: 'text-cyan-400',
-        };
-      }
-      return {
-        rowBg: 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10',
-        badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/25',
-        iconColor: 'text-amber-400',
-      };
-    }
-
+  if (type === 'notebook') {
+    return {
+      rowBg: 'bg-indigo-500/[0.08] hover:bg-indigo-500/[0.15] border-indigo-500/25',
+      badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+      iconColor: 'text-indigo-400',
+    };
+  }
+  if (type === 'practical') {
+    return {
+      rowBg: 'bg-cyan-500/[0.08] hover:bg-cyan-500/[0.15] border-cyan-500/25',
+      badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+      iconColor: 'text-cyan-400',
+    };
+  }
+  if (type === 'youtube') {
+    return {
+      rowBg: 'bg-rose-500/[0.08] hover:bg-rose-500/[0.15] border-rose-500/25',
+      badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+      iconColor: 'text-rose-400',
+    };
+  }
+  return {
+    rowBg: 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10',
+    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/25',
+    iconColor: 'text-amber-400',
+  };
+}
     function renderSubjects() {
       const container = document.getElementById('subjectsContainer');
 

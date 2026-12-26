@@ -251,110 +251,267 @@
   </div>
 
   <script>
-    const subjectsData = [
+    // const subjectsData = [
+    //   {
+    //     code: 'DSA',
+    //     arTitle: 'هياكل البيانات والخوارزميات',
+    //     enTitle: 'Data Structures & Algorithms',
+    //     links: [
+    //       {
+    //         label: 'ملخص المادة (Summary)',
+    //         badge: 'ملخص Drive',
+    //         type: 'summary',
+    //         url: 'https://drive.google.com/file/d/14i4lQHd3CHY-PQex0PgB4uUlWcR1-RIf/view?usp=drive_link',
+    //       },
+    //       {
+    //         label: 'سلايدات وأكواد العملي (Practical)',
+    //         badge: 'عملي وأكواد',
+    //         type: 'practical',
+    //         url: 'https://drive.google.com/drive/folders/1pD4wk8HvRCqiGzJlFiLUsfUSvczXBwRH?usp=drive_link',
+    //       },
+    //       {
+    //         label: 'NotebookLM جاهز بمنهج DSA',
+    //         badge: 'مساعد AI',
+    //         type: 'notebook',
+    //         url: 'https://notebook.google.com/notebook/f117304f-e43d-47a5-8240-bec0e33f5d97',
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     code: 'LP',
+    //     arTitle: 'البرمجة المنطقية',
+    //     enTitle: 'Logic Programming',
+    //     links: [
+    //       {
+    //         label: 'ملخصات Logic Programming',
+    //         badge: 'ملخصات Drive',
+    //         type: 'summary',
+    //         url: 'https://drive.google.com/drive/folders/1fMQgzoI0C9M9TxChWT7sugqi7U5qhz2y?usp=drive_link',
+    //       },
+    //       {
+    //         label: 'NotebookLM جاهز بمنهج Logic',
+    //         badge: 'مساعد AI',
+    //         type: 'notebook',
+    //         url: 'https://notebook.google.com/notebook/be04c245-73ad-46c1-b9ce-4f8ecfc4c362',
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     code: 'SE',
+    //     arTitle: 'هندسة البرمجيات',
+    //     enTitle: 'Software Engineering',
+    //     links: [
+    //       {
+    //         label: 'ملخص Software Engineering',
+    //         badge: 'ملخص Drive',
+    //         type: 'summary',
+    //         url: 'https://drive.google.com/file/d/1xRLaBizbTxoUVVLbtnG1s9i2P2ErVjHc/view?usp=drive_link',
+    //       },
+    //       {
+    //         label: 'NotebookLM جاهز بمنهج SE',
+    //         badge: 'مساعد AI',
+    //         type: 'notebook',
+    //         url: 'https://notebook.google.com/notebook/e7c4bb26-a4dc-4788-b0eb-470d851fb68c',
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     code: 'CN',
+    //     arTitle: 'شبكات الحاسب',
+    //     enTitle: 'Computer Networks',
+    //     links: [
+    //       {
+    //         label: 'ملخص Computer Networks',
+    //         badge: 'ملخص Drive',
+    //         type: 'summary',
+    //         url: 'https://drive.google.com/file/d/1CmYVi8BelcGXhqgSr8YiLv9RQXXdUhuB/view?usp=drive_link',
+    //       },
+    //       {
+    //         label: 'NotebookLM جاهز بمنهج Networks',
+    //         badge: 'مساعد AI',
+    //         type: 'notebook',
+    //         url: 'https://notebook.google.com/notebook/eb7d6a78-da81-439b-9a80-9db63d851402',
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     code: 'CS',
+    //     arTitle: 'مهارات التواصل',
+    //     enTitle: 'Communication Skills',
+    //     links: [
+    //       {
+    //         label: 'ملخص Communication Skills',
+    //         badge: 'ملخص Drive',
+    //         type: 'summary',
+    //         url: 'https://drive.google.com/file/d/1j3RulIpGwLdVydhdStzQJR6tYLFrlsmi/view?usp=drive_link',
+    //       },
+    //       {
+    //         label: 'NotebookLM جاهز بمنهج Comm Skills',
+    //         badge: 'مساعد AI',
+    //         type: 'notebook',
+    //         url: 'https://notebook.google.com/notebook/f8ca476a-99f3-4111-8c6c-7d32f5f196e3',
+    //       },
+    //     ],
+    //   },
+    // ];
+const subjectsData = [
+  {
+    code: 'DSA',
+    arTitle: 'هياكل البيانات والخوارزميات',
+    enTitle: 'Data Structures & Algorithms',
+    links: [
       {
-        code: 'DSA',
-        arTitle: 'هياكل البيانات والخوارزميات',
-        enTitle: 'Data Structures & Algorithms',
-        links: [
-          {
-            label: 'ملخص المادة (Summary)',
-            badge: 'ملخص Drive',
-            type: 'summary',
-            url: 'https://drive.google.com/file/d/14i4lQHd3CHY-PQex0PgB4uUlWcR1-RIf/view?usp=drive_link',
-          },
-          {
-            label: 'سلايدات وأكواد العملي (Practical)',
-            badge: 'عملي وأكواد',
-            type: 'practical',
-            url: 'https://drive.google.com/drive/folders/1pD4wk8HvRCqiGzJlFiLUsfUSvczXBwRH?usp=drive_link',
-          },
-          {
-            label: 'NotebookLM جاهز بمنهج DSA',
-            badge: 'مساعد AI',
-            type: 'notebook',
-            url: 'https://notebook.google.com/notebook/f117304f-e43d-47a5-8240-bec0e33f5d97',
-          },
-        ],
+        label: 'ملخص المادة (Summary)',
+        badge: 'ملخص Drive',
+        type: 'summary',
+        url: 'https://drive.google.com/file/d/14i4lQHd3CHY-PQex0PgB4uUlWcR1-RIf/view?usp=drive_link',
       },
       {
-        code: 'LP',
-        arTitle: 'البرمجة المنطقية',
-        enTitle: 'Logic Programming',
-        links: [
-          {
-            label: 'ملخصات Logic Programming',
-            badge: 'ملخصات Drive',
-            type: 'summary',
-            url: 'https://drive.google.com/drive/folders/1fMQgzoI0C9M9TxChWT7sugqi7U5qhz2y?usp=drive_link',
-          },
-          {
-            label: 'NotebookLM جاهز بمنهج Logic',
-            badge: 'مساعد AI',
-            type: 'notebook',
-            url: 'https://notebook.google.com/notebook/be04c245-73ad-46c1-b9ce-4f8ecfc4c362',
-          },
-        ],
+        label: 'سلايدات وأكواد العملي (Practical)',
+        badge: 'عملي وأكواد',
+        type: 'practical',
+        url: 'https://drive.google.com/drive/folders/1pD4wk8HvRCqiGzJlFiLUsfUSvczXBwRH?usp=drive_link',
       },
       {
-        code: 'SE',
-        arTitle: 'هندسة البرمجيات',
-        enTitle: 'Software Engineering',
-        links: [
-          {
-            label: 'ملخص Software Engineering',
-            badge: 'ملخص Drive',
-            type: 'summary',
-            url: 'https://drive.google.com/file/d/1xRLaBizbTxoUVVLbtnG1s9i2P2ErVjHc/view?usp=drive_link',
-          },
-          {
-            label: 'NotebookLM جاهز بمنهج SE',
-            badge: 'مساعد AI',
-            type: 'notebook',
-            url: 'https://notebook.google.com/notebook/e7c4bb26-a4dc-4788-b0eb-470d851fb68c',
-          },
-        ],
+        label: 'NotebookLM جاهز بمنهج DSA',
+        badge: 'مساعد AI',
+        type: 'notebook',
+        url: 'https://notebook.google.com/notebook/f117304f-e43d-47a5-8240-bec0e33f5d97',
       },
       {
-        code: 'CN',
-        arTitle: 'شبكات الحاسب',
-        enTitle: 'Computer Networks',
-        links: [
-          {
-            label: 'ملخص Computer Networks',
-            badge: 'ملخص Drive',
-            type: 'summary',
-            url: 'https://drive.google.com/file/d/1CmYVi8BelcGXhqgSr8YiLv9RQXXdUhuB/view?usp=drive_link',
-          },
-          {
-            label: 'NotebookLM جاهز بمنهج Networks',
-            badge: 'مساعد AI',
-            type: 'notebook',
-            url: 'https://notebook.google.com/notebook/eb7d6a78-da81-439b-9a80-9db63d851402',
-          },
-        ],
+        label: 'هياكل البيانات والخوارزميات (1)',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=U28U5QXs4jk&list=PLd248ZKWd0Vg&pp=sAgC',
       },
       {
-        code: 'CS',
-        arTitle: 'مهارات التواصل',
-        enTitle: 'Communication Skills',
-        links: [
-          {
-            label: 'ملخص Communication Skills',
-            badge: 'ملخص Drive',
-            type: 'summary',
-            url: 'https://drive.google.com/file/d/1j3RulIpGwLdVydhdStzQJR6tYLFrlsmi/view?usp=drive_link',
-          },
-          {
-            label: 'NotebookLM جاهز بمنهج Comm Skills',
-            badge: 'مساعد AI',
-            type: 'notebook',
-            url: 'https://notebook.google.com/notebook/f8ca476a-99f3-4111-8c6c-7d32f5f196e3',
-          },
-        ],
+        label: 'هياكل البيانات والخوارزميات (2)',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=gJv9lA2Nipo&list=PLW1-vEJMk3as&pp=sAgC',
       },
-    ];
-
+    ],
+  },
+  {
+    code: 'LP',
+    arTitle: 'البرمجة المنطقية',
+    enTitle: 'Logic Programming',
+    links: [
+      {
+        label: 'ملخصات Logic Programming',
+        badge: 'ملخصات Drive',
+        type: 'summary',
+        url: 'https://drive.google.com/drive/folders/1fMQgzoI0C9M9TxChWT7sugqi7U5qhz2y?usp=drive_link',
+      },
+      {
+        label: 'NotebookLM جاهز بمنهج Logic',
+        badge: 'مساعد AI',
+        type: 'notebook',
+        url: 'https://notebook.google.com/notebook/be04c245-73ad-46c1-b9ce-4f8ecfc4c362',
+      },
+      {
+        label: 'البرمجة المنطقية',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=N0jgSDaHgnU&list=PLHvVvNmI-yeU&pp=sAgC',
+      },
+    ],
+  },
+  {
+    code: 'SE',
+    arTitle: 'هندسة البرمجيات',
+    enTitle: 'Software Engineering',
+    links: [
+      {
+        label: 'ملخص Software Engineering',
+        badge: 'ملخص Drive',
+        type: 'summary',
+        url: 'https://drive.google.com/file/d/1xRLaBizbTxoUVVLbtnG1s9i2P2ErVjHc/view?usp=drive_link',
+      },
+      {
+        label: 'NotebookLM جاهز بمنهج SE',
+        badge: 'مساعد AI',
+        type: 'notebook',
+        url: 'https://notebook.google.com/notebook/e7c4bb26-a4dc-4788-b0eb-470d851fb68c',
+      },
+      {
+        label: 'هندسة البرمجيات',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=-xeNQ_aY2pk&list=PLJG_moibZRWQ&pp=sAgC',
+      },
+      {
+        label: '(recap) هندسة البرمجيات',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=YxAd6-F9-Js&list=PLLP1_GFsmWx0&pp=sAgC',
+      },
+    ],
+  },
+  {
+    code: 'CN',
+    arTitle: 'شبكات الحاسب',
+    enTitle: 'Computer Networks',
+    links: [
+      {
+        label: 'ملخص Computer Networks',
+        badge: 'ملخص Drive',
+        type: 'summary',
+        url: 'https://drive.google.com/file/d/1CmYVi8BelcGXhqgSr8YiLv9RQXXdUhuB/view?usp=drive_link',
+      },
+      {
+        label: 'NotebookLM جاهز بمنهج Networks',
+        badge: 'مساعد AI',
+        type: 'notebook',
+        url: 'https://notebook.google.com/notebook/eb7d6a78-da81-439b-9a80-9db63d851402',
+      },
+      {
+        label: 'شبكات الحاسب',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=YGmn2GZeR5Y&list=PLNpjqBgpEiO0&pp=sAgC',
+      },
+      {
+        label: '(recap) شبكات الحاسب',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=qWBrcKoGryA&list=PLZPfOZ7tVTpI&pp=sAgC',
+      },
+    ],
+  },
+  {
+    code: 'CS',
+    arTitle: 'مهارات التواصل',
+    enTitle: 'Communication Skills',
+    links: [
+      {
+        label: 'ملخص Communication Skills',
+        badge: 'ملخص Drive',
+        type: 'summary',
+        url: 'https://drive.google.com/file/d/1j3RulIpGwLdVydhdStzQJR6tYLFrlsmi/view?usp=drive_link',
+      },
+      {
+        label: 'NotebookLM جاهز بمنهج Comm Skills',
+        badge: 'مساعد AI',
+        type: 'notebook',
+        url: 'https://notebook.google.com/notebook/f8ca476a-99f3-4111-8c6c-7d32f5f196e3',
+      },
+      {
+        label: 'مهارات التواصل',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=H-bJkwhOBDM&list=PLMTGDXVf7aBE&pp=sAgC',
+      },
+      {
+        label: '(recap) مهارات التواصل',
+        badge: 'يوتيوب',
+        type: 'youtube',
+        url: 'https://www.youtube.com/watch?v=ZSj_Y6O9m8w&list=PLBpGp9z-nabc&pp=0gcJCZEGa94AFGB0sAgC',
+      },
+    ],
+  },
+];
+    
     function getLinkStyle(type) {
       if (type === 'notebook') {
         return {

@@ -1,22 +1,18 @@
 [
   {
-    "name": "Computer Networks",
+    "name": "IT2101 | Fundamentals of Computer Networks",
     "file": "./banks/networks.json"
   },
   {
-    "name": "Logic Programming",
+    "name": "OLD| Logic Programming",
     "file": "./banks/logic.json"
   },
    {
-    "name": "Communications Skills",
+    "name": "OLD| Communications Skills",
     "file": "./banks/communications.json"
   },
-   {
-    "name": " Computer Networks",
-    "file": "./banks/networks.json"
-  },
   {
-    "name": "Software Engineering ",
+    "name": "OLD| Software Engineering ",
     "file": "./banks/software_engineering.json"
   }
 ]

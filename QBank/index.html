@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nour Shady — Active Q-Bank Simulator</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -24,7 +23,6 @@
     };
   </script>
 
-  <!-- KaTeX for LaTeX Rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -44,10 +42,8 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-bgCard/95 backdrop-blur border-b border-slate-800 px-4 py-3">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand + Owner -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="showSubjectLauncher()">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border border-cyan-500/40 flex items-center justify-center text-accentCyan font-extrabold tracking-tighter shadow-lg shadow-cyan-500/10">
           NS
@@ -63,7 +59,6 @@
         </div>
       </div>
 
-      <!-- Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="showSubjectLauncher()"
           class="text-xs font-medium px-3 py-2 rounded-lg bg-bgElevated hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
@@ -75,7 +70,6 @@
           + Add Subject
         </button>
 
-        <!-- Active Session Controls -->
         <div id="active-session-controls" class="hidden flex flex-wrap items-center gap-2">
           <div class="flex items-center bg-bgBase border border-slate-700 rounded-lg overflow-hidden">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 pl-2.5 pr-1.5 font-semibold">Subject:</span>
@@ -98,7 +92,7 @@
           </div>
 
           <button id="btn-submit-exam" onclick="submitExam()" class="hidden text-xs font-semibold px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition">
-            Submit
+            Submit Exam
           </button>
 
           <button onclick="shuffleQuestions()" title="Shuffle Questions" class="text-xs px-2.5 py-2 rounded-lg bg-bgElevated hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
@@ -113,9 +107,6 @@
     </div>
   </header>
 
-  <!-- ========================================================= -->
-  <!-- VIEW 1: STARTUP SUBJECT PICKER / LAUNCHER                 -->
-  <!-- ========================================================= -->
   <section id="launcher-view" class="flex-1 max-w-4xl w-full mx-auto px-4 py-10 flex flex-col justify-center">
     <div class="bg-bgCard border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
@@ -136,10 +127,8 @@
         </div>
       </div>
 
-      <!-- Subject Cards Grid -->
       <div id="launcher-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
-      <!-- Empty State -->
       <div id="launcher-empty-state" class="hidden border-2 border-dashed border-slate-800 rounded-xl p-8 text-center space-y-4">
         <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto font-mono text-lg font-bold">
           { }
@@ -163,27 +152,34 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- VIEW 2: ACTIVE SIMULATOR WORKSPACE                        -->
-  <!-- ========================================================= -->
   <main id="simulator-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-    <!-- Left Sidebar -->
     <aside class="lg:col-span-3 space-y-4">
-      <div class="bg-bgCard border border-slate-800 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-3">
+      <div class="bg-bgCard border border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Navigator</span>
           <select id="filter-select" onchange="renderNavigator()" class="text-xs bg-bgBase border border-slate-700 rounded px-2 py-1 text-slate-300 focus:outline-none">
-            <option value="all">All</option>
+            <option value="all">All Status</option>
             <option value="unanswered">Unanswered</option>
             <option value="incorrect">Incorrect</option>
             <option value="flagged">Flagged</option>
           </select>
         </div>
 
-        <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="filter-type" onchange="applyCategoryFilter()" class="text-xs bg-bgBase border border-slate-700 rounded px-2 py-1.5 text-slate-300 focus:outline-none">
+            <option value="all">All Types</option>
+            <option value="mcq">MCQ</option>
+            <option value="true_false">True / False</option>
+            <option value="essay">Essay</option>
+          </select>
+          <select id="filter-topic" onchange="applyCategoryFilter()" class="text-xs bg-bgBase border border-slate-700 rounded px-2 py-1.5 text-slate-300 focus:outline-none">
+            <option value="all">All Topics</option>
+          </select>
+        </div>
 
-        <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px] text-slate-400">
+        <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+
+        <div class="pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px] text-slate-400">
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-500"></span> Correct</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/30 border border-rose-500"></span> Incorrect</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500/30 border border-cyan-500"></span> Answered</div>
@@ -224,15 +220,20 @@
       </div>
     </aside>
 
-    <!-- Main Question Stage -->
     <section class="lg:col-span-9">
       <div id="question-card" class="bg-bgCard border border-slate-800 rounded-xl p-6 space-y-6 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2">
             <span id="q-number" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
               Question 1
             </span>
-            <span id="q-subject-tag" class="text-xs font-medium px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">
+            <span id="q-type-tag" class="text-xs font-mono uppercase px-2 py-1 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">
+              MCQ
+            </span>
+            <span id="q-topic-tag" class="hidden text-xs font-medium px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">
+              Topic
+            </span>
+            <span id="q-subject-tag" class="text-xs font-medium px-2.5 py-1 rounded bg-slate-800/60 text-slate-400 border border-slate-700/70">
               Subject
             </span>
             <span id="q-status-pill" class="hidden text-xs font-medium px-2.5 py-1 rounded"></span>
@@ -257,6 +258,46 @@
 
         <div id="options-list" class="space-y-3"></div>
 
+        <div id="essay-container" class="hidden space-y-4">
+          <div>
+            <label for="essay-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Answer</label>
+            <textarea id="essay-input" rows="5" oninput="handleEssayInput(this.value)" placeholder="Write your answer, proof, trace, or code here..."
+              class="w-full rounded-xl bg-bgBase border border-slate-700 p-4 text-sm text-slate-100 font-mono focus:outline-none focus:border-cyan-500 transition"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-submit-essay" onclick="submitEssayAnswer()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white transition">
+              Submit Answer &amp; Compare
+            </button>
+            <span id="essay-saved-note" class="text-xs text-slate-400"></span>
+          </div>
+          <div id="essay-comparison-box" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="rounded-xl border border-slate-700 bg-bgBase/80 p-4 space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Your Submitted Answer</div>
+              <div id="essay-user-preview" class="text-sm text-slate-200 whitespace-pre-wrap font-mono leading-relaxed"></div>
+            </div>
+            <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 space-y-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Model Answer</div>
+              <div id="essay-model-preview" class="text-sm text-slate-100 whitespace-pre-wrap font-mono leading-relaxed"></div>
+            </div>
+          </div>
+          <div id="essay-self-grade" class="hidden flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+            <span class="text-xs text-slate-400">How did your answer compare?</span>
+            <div class="flex items-center gap-2">
+              <button onclick="gradeEssay(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition">
+                Mark Correct
+              </button>
+              <button onclick="gradeEssay(false)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 transition">
+                Mark Incorrect
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="q-explanation-box" class="hidden p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-sm text-cyan-100">
+          <span class="font-semibold uppercase text-xs tracking-wider text-cyan-400 block mb-1">Explanation</span>
+          <div id="q-explanation-text"></div>
+        </div>
+
         <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
           <button id="btn-prev" onclick="navigate(-1)" class="px-4 py-2 rounded-lg text-sm font-medium bg-bgElevated hover:bg-slate-700 border border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition">
             ← Previous
@@ -269,12 +310,10 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-4 px-4 text-center text-xs text-slate-500">
     Built &amp; Maintained by <span class="text-slate-300 font-semibold">Nour Shady</span> • Active LaTeX Question Bank Engine
   </footer>
 
-  <!-- Add / Manage Subject Modal -->
   <div id="subject-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-bgCard border border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -285,19 +324,19 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1">Subject Name</label>
-          <input type="text" id="new-subject-name" placeholder="e.g., Computer Networks, Data Structures, Linear Algebra..."
+          <input type="text" id="new-subject-name" placeholder="e.g., Logic Programming, Data Structures..."
             class="w-full rounded-lg bg-bgBase border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Upload JSON File (Auto-fills subject name from filename)</label>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Upload JSON File</label>
           <input type="file" id="subject-file-input" accept=".json,application/json" onchange="handleSubjectFileSelect(event)"
             class="block w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 cursor-pointer bg-bgBase border border-slate-800 rounded-lg p-2" />
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Or Paste JSON Array Directly</label>
-          <textarea id="subject-json-textarea" rows="7" placeholder='[ { "question": "...", "answerOptions": [ { "text": "...", "isCorrect": true, "rationale": "..." } ], "hint": "..." } ]'
+          <label class="block text-xs font-medium text-slate-300 mb-1">Or Paste JSON Directly</label>
+          <textarea id="subject-json-textarea" rows="7" placeholder='{ "batch": 1, "title": "...", "questions": [ { "topic": "...", "type": "mcq", "question": "...", "choices": ["..."], "correct_index": 0, "correct_answer": "...", "model_answer": "...", "explanation": "..." } ] }'
             class="w-full rounded-lg bg-bgBase border border-slate-800 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500"></textarea>
         </div>
       </div>
@@ -316,17 +355,16 @@
   </div>
 
   <script>
-    // ==========================================
-    // 1. Multi-Subject Storage & State
-    // ==========================================
-    const STORAGE_KEY = 'nour_shady_qbank_subjects_v3';
+    const STORAGE_KEY = 'nour_shady_qbank_subjects_v4';
 
-    let subjects = {};           // { [subjectId]: { id, name, questions: [...], source: 'manifest' | 'manual' } }
+    let subjects = {};
     let activeSubjectId = null;
 
-    // Session state
     let currentIndex = 0;
     let userAnswers = {};
+    let essayAnswers = {};
+    let essaySubmitted = {};
+    let essayGrades = {};
     let flagged = new Set();
     let showHintMap = {};
     let mode = 'practice';
@@ -334,9 +372,6 @@
     let timerInterval = null;
     let secondsElapsed = 0;
 
-    // ==========================================
-    // 2. Startup Initialization (Live Sync, No Stale Cache)
-    // ==========================================
     window.addEventListener('DOMContentLoaded', async () => {
       loadSavedSubjects();
       await syncManifestFromDisk(false);
@@ -347,9 +382,10 @@
         try {
           const res = await fetch(`${directFile}?t=${Date.now()}`, { cache: 'no-store' });
           if (res.ok) {
-            const parsed = normalizeQuestions(await res.json());
+            const rawData = await res.json();
+            const parsed = normalizeQuestions(rawData);
             if (parsed.length) {
-              const cleanName = formatTitleFromFilename(directFile.split('/').pop());
+              const cleanName = rawData.title || formatTitleFromFilename(directFile.split('/').pop());
               const id = 'subj_' + slugify(cleanName);
               subjects[id] = { id, name: cleanName, questions: parsed, source: 'manifest' };
               saveSubjectsToStorage();
@@ -374,7 +410,6 @@
         const manifest = await manifestRes.json();
         if (!Array.isArray(manifest)) return;
 
-        // Track IDs currently present in subjects.json so removed entries are cleaned up
         const activeManifestIds = new Set();
 
         for (const entry of manifest) {
@@ -386,7 +421,6 @@
               const id = 'subj_' + slugify(entry.name);
               activeManifestIds.add(id);
 
-              // Always overwrite with fresh file data & updated question count
               subjects[id] = {
                 id,
                 name: entry.name,
@@ -397,7 +431,6 @@
           }
         }
 
-        // Remove manifest subjects that were deleted from subjects.json
         Object.keys(subjects).forEach(id => {
           if (subjects[id].source === 'manifest' && !activeManifestIds.has(id)) {
             delete subjects[id];
@@ -437,9 +470,42 @@
       return subjects[activeSubjectId]?.questions || [];
     }
 
-    // ==========================================
-    // 3. Subject Launcher & Switcher
-    // ==========================================
+    function getFilteredIndices() {
+      const questions = getActiveQuestions();
+      const typeFilter = document.getElementById('filter-type').value;
+      const topicFilter = document.getElementById('filter-topic').value;
+      const indices = [];
+
+      questions.forEach((q, idx) => {
+        if (typeFilter !== 'all' && q.type !== typeFilter) return;
+        if (topicFilter !== 'all' && (q.topic || 'General') !== topicFilter) return;
+        indices.push(idx);
+      });
+      return indices;
+    }
+
+    function populateTopicFilter() {
+      const select = document.getElementById('filter-topic');
+      const questions = getActiveQuestions();
+      const topics = [...new Set(questions.map(q => q.topic || 'General'))];
+
+      select.innerHTML = '<option value="all">All Topics</option>';
+      topics.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        select.appendChild(opt);
+      });
+    }
+
+    function applyCategoryFilter() {
+      const indices = getFilteredIndices();
+      if (indices.length > 0 && !indices.includes(currentIndex)) {
+        currentIndex = indices[0];
+      }
+      renderAll();
+    }
+
     function showSubjectLauncher() {
       stopTimer();
       activeSubjectId = null;
@@ -505,9 +571,16 @@
       activeSubjectId = subjectId;
       currentIndex = 0;
       userAnswers = {};
+      essayAnswers = {};
+      essaySubmitted = {};
+      essayGrades = {};
       flagged.clear();
       showHintMap = {};
       examSubmitted = false;
+
+      document.getElementById('filter-type').value = 'all';
+      document.getElementById('filter-select').value = 'all';
+      populateTopicFilter();
 
       document.getElementById('launcher-view').classList.add('hidden');
       document.getElementById('simulator-view').classList.remove('hidden');
@@ -515,7 +588,12 @@
 
       if (mode === 'exam') {
         document.getElementById('btn-submit-exam').classList.remove('hidden');
+        document.getElementById('exam-timer').classList.remove('hidden');
         startTimer();
+      } else {
+        document.getElementById('btn-submit-exam').classList.add('hidden');
+        document.getElementById('exam-timer').classList.add('hidden');
+        stopTimer();
       }
 
       renderSubjectDropdown();
@@ -528,8 +606,7 @@
       select.innerHTML = '';
       listContainer.innerHTML = '';
 
-      const ids = Object.keys(subjects);
-      ids.forEach(id => {
+      Object.keys(subjects).forEach(id => {
         const sub = subjects[id];
 
         const opt = document.createElement('option');
@@ -571,9 +648,6 @@
       deleteSubjectById(activeSubjectId);
     }
 
-    // ==========================================
-    // 4. Add Subject Modal & File Loaders
-    // ==========================================
     function toggleSubjectModal(show) {
       const modal = document.getElementById('subject-modal');
       document.getElementById('subject-modal-error').classList.add('hidden');
@@ -604,6 +678,12 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         document.getElementById('subject-json-textarea').value = e.target.result;
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.title && !nameInput.dataset.userEdited) {
+            nameInput.value = parsed.title;
+          }
+        } catch (_) {}
       };
       reader.readAsText(file);
     }
@@ -619,9 +699,10 @@
         const reader = new FileReader();
         reader.onload = (e) => {
           try {
-            const parsed = normalizeQuestions(JSON.parse(e.target.result));
+            const rawJson = JSON.parse(e.target.result);
+            const parsed = normalizeQuestions(rawJson);
             if (parsed.length) {
-              const name = formatTitleFromFilename(file.name);
+              const name = rawJson.title || formatTitleFromFilename(file.name);
               const id = 'subj_' + slugify(name);
               subjects[id] = { id, name, questions: parsed, source: 'manual' };
               lastCreatedId = id;
@@ -649,25 +730,27 @@
       const jsonRaw = document.getElementById('subject-json-textarea').value.trim();
 
       if (!jsonRaw) {
-        errEl.textContent = 'Please upload a JSON file or paste your JSON array first.';
+        errEl.textContent = 'Please upload a JSON file or paste your JSON first.';
         errEl.classList.remove('hidden');
         return;
       }
 
       try {
-        const parsed = normalizeQuestions(JSON.parse(jsonRaw));
+        const rawJson = JSON.parse(jsonRaw);
+        const parsed = normalizeQuestions(rawJson);
         if (!parsed.length) {
-          throw new Error('No valid questions found. Make sure each item has "question" and "answerOptions".');
+          throw new Error('No valid questions found.');
         }
 
         if (appendToCurrent && activeSubjectId && subjects[activeSubjectId]) {
           subjects[activeSubjectId].questions.push(...parsed);
           saveSubjectsToStorage();
+          populateTopicFilter();
           toggleSubjectModal(false);
           renderSubjectDropdown();
           renderAll();
         } else {
-          const subjectName = nameRaw || `Subject ${Object.keys(subjects).length + 1}`;
+          const subjectName = nameRaw || rawJson.title || `Subject ${Object.keys(subjects).length + 1}`;
           const newId = 'subj_' + slugify(subjectName);
           subjects[newId] = {
             id: newId,
@@ -687,7 +770,55 @@
 
     function normalizeQuestions(raw) {
       const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.questions) ? raw.questions : []);
-      return list.filter(q => q && typeof q.question === 'string' && Array.isArray(q.answerOptions));
+      return list.filter(q => q && typeof q.question === 'string').map(q => {
+        if (Array.isArray(q.choices)) {
+          const type = (q.type || 'mcq').toLowerCase();
+          const correctIndex = typeof q.correct_index === 'number'
+            ? q.correct_index
+            : q.choices.indexOf(q.correct_answer);
+          return {
+            topic: q.topic || 'General',
+            type: type === 'true_false' ? 'true_false' : (type === 'essay' ? 'essay' : 'mcq'),
+            question: q.question,
+            choices: q.choices,
+            correctIndex: correctIndex >= 0 ? correctIndex : 0,
+            correctAnswer: q.correct_answer || q.choices[correctIndex] || '',
+            modelAnswer: q.model_answer || '',
+            explanation: q.explanation || '',
+            hint: q.hint || ''
+          };
+        }
+        if (Array.isArray(q.answerOptions)) {
+          const choices = q.answerOptions.map(o => o.text);
+          const correctIndex = q.answerOptions.findIndex(o => o.isCorrect);
+          return {
+            topic: q.topic || 'General',
+            type: 'mcq',
+            question: q.question,
+            choices,
+            correctIndex: correctIndex >= 0 ? correctIndex : 0,
+            correctAnswer: choices[correctIndex] || '',
+            modelAnswer: '',
+            explanation: q.answerOptions[correctIndex]?.rationale || '',
+            rationales: q.answerOptions.map(o => o.rationale || ''),
+            hint: q.hint || ''
+          };
+        }
+        if ((q.type || '').toLowerCase() === 'essay') {
+          return {
+            topic: q.topic || 'General',
+            type: 'essay',
+            question: q.question,
+            choices: [],
+            correctIndex: -1,
+            correctAnswer: '',
+            modelAnswer: q.model_answer || '',
+            explanation: q.explanation || '',
+            hint: q.hint || ''
+          };
+        }
+        return null;
+      }).filter(Boolean);
     }
 
     function formatTitleFromFilename(filename) {
@@ -697,9 +828,6 @@
         .replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    // ==========================================
-    // 5. KaTeX Math Rendering
-    // ==========================================
     function renderMathIn(element) {
       if (typeof renderMathInElement === 'function') {
         renderMathInElement(element, {
@@ -714,26 +842,54 @@
       }
     }
 
-    // ==========================================
-    // 6. Question & Navigator Rendering
-    // ==========================================
     function renderAll() {
       renderQuestion();
       renderNavigator();
       updateStats();
     }
 
+    function isQuestionAnswered(idx, q) {
+      if (q.type === 'essay') {
+        return mode === 'exam'
+          ? Boolean((essayAnswers[idx] || '').trim())
+          : Boolean(essaySubmitted[idx]);
+      }
+      return userAnswers[idx] !== undefined;
+    }
+
+    function isQuestionCorrect(idx, q) {
+      if (q.type === 'essay') {
+        return essayGrades[idx] === true;
+      }
+      return userAnswers[idx] === q.correctIndex;
+    }
+
     function renderQuestion() {
       const questions = getActiveQuestions();
       if (!questions.length) return;
 
+      const filteredIndices = getFilteredIndices();
       const q = questions[currentIndex];
-      const selectedOpt = userAnswers[currentIndex];
-      const hasAnswered = selectedOpt !== undefined;
-      const revealFeedback = (mode === 'practice' && hasAnswered) || (mode === 'exam' && examSubmitted);
+      const posInFiltered = filteredIndices.indexOf(currentIndex);
 
-      document.getElementById('q-number').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById('q-number').textContent = posInFiltered >= 0
+        ? `Question ${posInFiltered + 1} of ${filteredIndices.length}`
+        : `Question ${currentIndex + 1} of ${questions.length}`;
       document.getElementById('q-subject-tag').textContent = subjects[activeSubjectId]?.name || 'Subject';
+
+      const typeLabelMap = { mcq: 'MCQ', true_false: 'True / False', essay: 'Essay' };
+      document.getElementById('q-type-tag').textContent = typeLabelMap[q.type] || 'MCQ';
+
+      const topicTag = document.getElementById('q-topic-tag');
+      if (q.topic) {
+        topicTag.textContent = q.topic;
+        topicTag.classList.remove('hidden');
+      } else {
+        topicTag.classList.add('hidden');
+      }
+
+      const hasAnswered = isQuestionAnswered(currentIndex, q);
+      const revealFeedback = (mode === 'practice' && hasAnswered) || (mode === 'exam' && examSubmitted);
 
       const statusPill = document.getElementById('q-status-pill');
       if (revealFeedback) {
@@ -741,7 +897,10 @@
         if (!hasAnswered) {
           statusPill.className = 'text-xs font-medium px-2.5 py-1 rounded bg-slate-800 text-slate-300';
           statusPill.textContent = 'Unanswered';
-        } else if (q.answerOptions[selectedOpt]?.isCorrect) {
+        } else if (q.type === 'essay' && essayGrades[currentIndex] === undefined) {
+          statusPill.className = 'text-xs font-medium px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+          statusPill.textContent = 'Reviewed';
+        } else if (isQuestionCorrect(currentIndex, q)) {
           statusPill.className = 'text-xs font-medium px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
           statusPill.textContent = 'Correct';
         } else {
@@ -761,8 +920,7 @@
         btnFlag.textContent = 'Flag';
       }
 
-      const qTextEl = document.getElementById('q-text');
-      qTextEl.innerHTML = escapeHtml(q.question).replace(/\n/g, '<br>');
+      document.getElementById('q-text').innerHTML = escapeHtml(q.question).replace(/\n/g, '<br>');
 
       const hintBtn = document.getElementById('btn-hint');
       const hintBox = document.getElementById('q-hint-box');
@@ -780,63 +938,112 @@
       }
 
       const optionsContainer = document.getElementById('options-list');
-      optionsContainer.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const essayContainer = document.getElementById('essay-container');
+      const expBox = document.getElementById('q-explanation-box');
 
-      q.answerOptions.forEach((opt, idx) => {
-        const isSelected = selectedOpt === idx;
-        const isCorrect = Boolean(opt.isCorrect);
+      if (q.type === 'essay') {
+        optionsContainer.classList.add('hidden');
+        essayContainer.classList.remove('hidden');
 
-        let cardStyle = 'border-slate-800 bg-bgBase/70 hover:border-slate-600';
-        let badgeStyle = 'bg-slate-800 text-slate-300 border-slate-700';
+        const essayInput = document.getElementById('essay-input');
+        essayInput.value = essayAnswers[currentIndex] || '';
+        essayInput.disabled = mode === 'exam' && examSubmitted;
 
-        if (revealFeedback) {
-          if (isCorrect) {
-            cardStyle = 'border-emerald-500/60 bg-emerald-500/10';
-            badgeStyle = 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold';
-          } else if (isSelected && !isCorrect) {
-            cardStyle = 'border-rose-500/60 bg-rose-500/10';
-            badgeStyle = 'bg-rose-500 text-white border-rose-400 font-bold';
-          } else {
-            cardStyle = 'border-slate-800/60 bg-bgBase/40 opacity-75';
-          }
-        } else if (isSelected) {
-          cardStyle = 'border-cyan-500 bg-cyan-500/10';
-          badgeStyle = 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold';
+        const submitEssayBtn = document.getElementById('btn-submit-essay');
+        const savedNote = document.getElementById('essay-saved-note');
+        if (mode === 'exam' && !examSubmitted) {
+          submitEssayBtn.classList.add('hidden');
+          savedNote.textContent = 'Saved automatically. Model answer will appear after you submit the exam.';
+        } else if (mode === 'exam' && examSubmitted) {
+          submitEssayBtn.classList.add('hidden');
+          savedNote.textContent = '';
+        } else {
+          submitEssayBtn.classList.remove('hidden');
+          submitEssayBtn.textContent = essaySubmitted[currentIndex] ? 'Update & Compare' : 'Submit Answer & Compare';
+          savedNote.textContent = '';
         }
 
-        const optWrapper = document.createElement('div');
-        optWrapper.className = `rounded-xl border p-4 transition cursor-pointer ${cardStyle}`;
-        optWrapper.onclick = () => selectOption(idx);
+        const compBox = document.getElementById('essay-comparison-box');
+        const selfGradeBox = document.getElementById('essay-self-grade');
+        if (revealFeedback) {
+          compBox.classList.remove('hidden');
+          selfGradeBox.classList.remove('hidden');
+          document.getElementById('essay-user-preview').textContent = (essayAnswers[currentIndex] || '').trim() || '(No answer entered)';
+          document.getElementById('essay-model-preview').textContent = q.modelAnswer || q.correctAnswer || 'No model answer provided.';
+        } else {
+          compBox.classList.add('hidden');
+          selfGradeBox.classList.add('hidden');
+        }
+      } else {
+        essayContainer.classList.add('hidden');
+        optionsContainer.classList.remove('hidden');
+        optionsContainer.innerHTML = '';
 
-        let rationaleHtml = '';
-        if (revealFeedback && opt.rationale && (isCorrect || isSelected)) {
-          const rColor = isCorrect ? 'text-emerald-300/90 border-emerald-500/20' : 'text-rose-300/90 border-rose-500/20';
-          rationaleHtml = `
-            <div class="mt-3 pt-2.5 border-t ${rColor} text-xs leading-relaxed">
-              <span class="font-semibold uppercase tracking-wider mr-1">${isCorrect ? 'Why it’s right:' : 'Why it’s wrong:'}</span>
-              ${escapeHtml(opt.rationale)}
+        const selectedOpt = userAnswers[currentIndex];
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+        q.choices.forEach((choiceText, idx) => {
+          const isSelected = selectedOpt === idx;
+          const isCorrect = idx === q.correctIndex;
+
+          let cardStyle = 'border-slate-800 bg-bgBase/70 hover:border-slate-600';
+          let badgeStyle = 'bg-slate-800 text-slate-300 border-slate-700';
+
+          if (revealFeedback) {
+            if (isCorrect) {
+              cardStyle = 'border-emerald-500/60 bg-emerald-500/10';
+              badgeStyle = 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold';
+            } else if (isSelected && !isCorrect) {
+              cardStyle = 'border-rose-500/60 bg-rose-500/10';
+              badgeStyle = 'bg-rose-500 text-white border-rose-400 font-bold';
+            } else {
+              cardStyle = 'border-slate-800/60 bg-bgBase/40 opacity-75';
+            }
+          } else if (isSelected) {
+            cardStyle = 'border-cyan-500 bg-cyan-500/10';
+            badgeStyle = 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold';
+          }
+
+          const optWrapper = document.createElement('div');
+          optWrapper.className = `rounded-xl border p-4 transition cursor-pointer ${cardStyle}`;
+          optWrapper.onclick = () => selectOption(idx);
+
+          let rationaleHtml = '';
+          const legacyRationale = q.rationales?.[idx];
+          if (revealFeedback && legacyRationale && (isCorrect || isSelected)) {
+            const rColor = isCorrect ? 'text-emerald-300/90 border-emerald-500/20' : 'text-rose-300/90 border-rose-500/20';
+            rationaleHtml = `
+              <div class="mt-3 pt-2.5 border-t ${rColor} text-xs leading-relaxed">
+                <span class="font-semibold uppercase tracking-wider mr-1">${isCorrect ? 'Why it’s right:' : 'Why it’s wrong:'}</span>
+                ${escapeHtml(legacyRationale)}
+              </div>
+            `;
+          }
+
+          optWrapper.innerHTML = `
+            <div class="flex items-start gap-3.5">
+              <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-mono ${badgeStyle}">
+                ${letters[idx] || idx + 1}
+              </span>
+              <div class="flex-1 text-sm md:text-base text-slate-100 leading-relaxed pt-0.5">
+                ${escapeHtml(choiceText)}
+                ${rationaleHtml}
+              </div>
             </div>
           `;
-        }
+          optionsContainer.appendChild(optWrapper);
+        });
+      }
 
-        optWrapper.innerHTML = `
-          <div class="flex items-start gap-3.5">
-            <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-mono ${badgeStyle}">
-              ${letters[idx] || idx + 1}
-            </span>
-            <div class="flex-1 text-sm md:text-base text-slate-100 leading-relaxed pt-0.5">
-              ${escapeHtml(opt.text)}
-              ${rationaleHtml}
-            </div>
-          </div>
-        `;
+      if (revealFeedback && q.explanation) {
+        expBox.classList.remove('hidden');
+        document.getElementById('q-explanation-text').innerHTML = escapeHtml(q.explanation).replace(/\n/g, '<br>');
+      } else {
+        expBox.classList.add('hidden');
+      }
 
-        optionsContainer.appendChild(optWrapper);
-      });
-
-      document.getElementById('btn-prev').disabled = currentIndex === 0;
-      document.getElementById('btn-next').disabled = currentIndex === questions.length - 1;
+      document.getElementById('btn-prev').disabled = posInFiltered <= 0;
+      document.getElementById('btn-next').disabled = posInFiltered < 0 || posInFiltered >= filteredIndices.length - 1;
 
       renderMathIn(document.getElementById('question-card'));
     }
@@ -844,25 +1051,31 @@
     function renderNavigator() {
       const questions = getActiveQuestions();
       const grid = document.getElementById('question-grid');
-      const filter = document.getElementById('filter-select').value;
+      const statusFilter = document.getElementById('filter-select').value;
+      const filteredIndices = getFilteredIndices();
       grid.innerHTML = '';
 
-      questions.forEach((q, idx) => {
-        const selected = userAnswers[idx];
-        const hasAns = selected !== undefined;
-        const isCorrect = hasAns && Boolean(q.answerOptions[selected]?.isCorrect);
+      filteredIndices.forEach((idx, displayPos) => {
+        const q = questions[idx];
+        const hasAns = isQuestionAnswered(idx, q);
+        const isCorrect = isQuestionCorrect(idx, q);
+        const isGraded = q.type !== 'essay' || essayGrades[idx] !== undefined;
         const isFlagged = flagged.has(idx);
         const reveal = (mode === 'practice' && hasAns) || (mode === 'exam' && examSubmitted);
 
-        if (filter === 'unanswered' && hasAns) return;
-        if (filter === 'incorrect' && (!reveal || isCorrect || !hasAns)) return;
-        if (filter === 'flagged' && !isFlagged) return;
+        if (statusFilter === 'unanswered' && hasAns) return;
+        if (statusFilter === 'incorrect' && (!reveal || !hasAns || isCorrect || !isGraded)) return;
+        if (statusFilter === 'flagged' && !isFlagged) return;
 
         let btnClass = 'bg-bgBase border-slate-800 text-slate-400 hover:border-slate-600';
         if (reveal && hasAns) {
-          btnClass = isCorrect
-            ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300'
-            : 'bg-rose-500/20 border-rose-500/60 text-rose-300';
+          if (q.type === 'essay' && !isGraded) {
+            btnClass = 'bg-cyan-500/20 border-cyan-500/60 text-cyan-300';
+          } else {
+            btnClass = isCorrect
+              ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300'
+              : 'bg-rose-500/20 border-rose-500/60 text-rose-300';
+          }
         } else if (hasAns) {
           btnClass = 'bg-cyan-500/20 border-cyan-500/60 text-cyan-300';
         }
@@ -872,7 +1085,7 @@
 
         const btn = document.createElement('button');
         btn.className = `h-8 rounded-md border text-xs font-mono transition ${btnClass}`;
-        btn.textContent = idx + 1;
+        btn.textContent = displayPos + 1;
         btn.onclick = () => {
           currentIndex = idx;
           renderAll();
@@ -884,11 +1097,18 @@
     function updateStats() {
       const questions = getActiveQuestions();
       const total = questions.length;
-      const answeredCount = Object.keys(userAnswers).length;
+      let answeredCount = 0;
+      let gradedCount = 0;
       let correctCount = 0;
 
-      Object.entries(userAnswers).forEach(([qIdx, optIdx]) => {
-        if (questions[qIdx]?.answerOptions[optIdx]?.isCorrect) correctCount++;
+      questions.forEach((q, idx) => {
+        if (isQuestionAnswered(idx, q)) {
+          answeredCount++;
+          if (q.type !== 'essay' || essayGrades[idx] !== undefined) {
+            gradedCount++;
+            if (isQuestionCorrect(idx, q)) correctCount++;
+          }
+        }
       });
 
       const pct = total ? Math.round((answeredCount / total) * 100) : 0;
@@ -896,30 +1116,47 @@
       document.getElementById('progress-bar').style.width = `${pct}%`;
 
       const showScore = mode === 'practice' || examSubmitted;
-      if (showScore && answeredCount > 0) {
-        const acc = Math.round((correctCount / answeredCount) * 100);
-        document.getElementById('accuracy-text').textContent = `${acc}% (${correctCount}/${answeredCount})`;
-        document.getElementById('stats-subtitle').textContent = `${correctCount} correct • ${answeredCount - correctCount} incorrect • ${total - answeredCount} remaining`;
+      if (showScore && gradedCount > 0) {
+        const acc = Math.round((correctCount / gradedCount) * 100);
+        document.getElementById('accuracy-text').textContent = `${acc}% (${correctCount}/${gradedCount})`;
+        document.getElementById('stats-subtitle').textContent = `${correctCount} correct • ${gradedCount - correctCount} incorrect • ${total - answeredCount} remaining`;
       } else {
         document.getElementById('accuracy-text').textContent = mode === 'exam' ? 'Hidden until submit' : '—';
         document.getElementById('stats-subtitle').textContent = `${answeredCount} of ${total} answered`;
       }
     }
 
-    // ==========================================
-    // 7. Controls & Keyboard Shortcuts
-    // ==========================================
     function selectOption(optIndex) {
       if (mode === 'exam' && examSubmitted) return;
       userAnswers[currentIndex] = optIndex;
       renderAll();
     }
 
+    function handleEssayInput(val) {
+      essayAnswers[currentIndex] = val;
+      if (mode === 'exam' && !examSubmitted) {
+        renderNavigator();
+        updateStats();
+      }
+    }
+
+    function submitEssayAnswer() {
+      essaySubmitted[currentIndex] = true;
+      renderAll();
+    }
+
+    function gradeEssay(isRight) {
+      essayGrades[currentIndex] = isRight;
+      renderAll();
+    }
+
     function navigate(delta) {
-      const questions = getActiveQuestions();
-      const next = currentIndex + delta;
-      if (next >= 0 && next < questions.length) {
-        currentIndex = next;
+      const filteredIndices = getFilteredIndices();
+      const pos = filteredIndices.indexOf(currentIndex);
+      if (pos === -1) return;
+      const nextPos = pos + delta;
+      if (nextPos >= 0 && nextPos < filteredIndices.length) {
+        currentIndex = filteredIndices[nextPos];
         renderAll();
       }
     }
@@ -939,7 +1176,10 @@
       mode = newMode;
       examSubmitted = false;
       userAnswers = {};
-      currentIndex = 0;
+      essayAnswers = {};
+      essaySubmitted = {};
+      essayGrades = {};
+      currentIndex = getFilteredIndices()[0] || 0;
 
       const btnPractice = document.getElementById('btn-mode-practice');
       const btnExam = document.getElementById('btn-mode-exam');
@@ -981,10 +1221,13 @@
 
     function resetSession() {
       userAnswers = {};
+      essayAnswers = {};
+      essaySubmitted = {};
+      essayGrades = {};
       flagged.clear();
       showHintMap = {};
       examSubmitted = false;
-      currentIndex = 0;
+      currentIndex = getFilteredIndices()[0] || 0;
       if (mode === 'exam') {
         document.getElementById('btn-submit-exam').classList.remove('hidden');
         startTimer();
@@ -1018,24 +1261,22 @@
       if (!activeSubjectId) return;
       const questions = getActiveQuestions();
       if (!questions.length) return;
+      const currentQ = questions[currentIndex];
 
       const key = e.key.toLowerCase();
       if (key === 'arrowright') navigate(1);
       else if (key === 'arrowleft') navigate(-1);
       else if (key === 'h') toggleHint();
       else if (key === 'f') toggleFlag();
-      else if (['1', '2', '3', '4'].includes(key)) {
+      else if (currentQ.type !== 'essay' && ['1', '2', '3', '4'].includes(key)) {
         const idx = parseInt(key, 10) - 1;
-        if (questions[currentIndex]?.answerOptions[idx]) selectOption(idx);
-      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        if (currentQ.choices[idx] !== undefined) selectOption(idx);
+      } else if (currentQ.type !== 'essay' && ['a', 'b', 'c', 'd'].includes(key)) {
         const idx = key.charCodeAt(0) - 97;
-        if (questions[currentIndex]?.answerOptions[idx]) selectOption(idx);
+        if (currentQ.choices[idx] !== undefined) selectOption(idx);
       }
     });
 
-    // ==========================================
-    // 8. Utilities
-    // ==========================================
     function slugify(str) {
       return str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'subject';
     }
